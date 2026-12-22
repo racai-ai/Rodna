@@ -3,6 +3,7 @@
 
 import os
 import sys
+from pathlib import Path
 import stanza
 from conllu.models import Token, TokenList, SentenceList
 from typing import override
@@ -38,8 +39,15 @@ class StanzaProcessor(ConlluProcessor):
             }
             self._nlp = stanza.Pipeline(**config)
         else:
+            stanza_cache_dir = os.path.join(str(Path.home()), '.stanza')
+
+            if not os.path.isdir(stanza_cache_dir):
+                os.makedirs(name=stanza_cache_dir)
+            # end if
+
             self._nlp = stanza.Pipeline(
-                lang='ro', processors='tokenize,pos,lemma,depparse')
+                lang='ro', processors='tokenize,pos,lemma,depparse',
+                dir=stanza_cache_dir)
         # end if
 
     @override

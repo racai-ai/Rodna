@@ -3,10 +3,16 @@
 SETLOCAL ENABLEEXTENSIONS
 
 IF [%1]==[-all] (
+	CALL :Ortho
 	CALL :Splitter
 	CALL :Morpho
 	CALL :Tagger
 	CALL :Parser
+	EXIT /B 0
+)
+
+IF [%1]==[-ortho] (
+	CALL :Ortho
 	EXIT /B 0
 )
 
@@ -30,8 +36,20 @@ IF [%1]==[-deppar] (
 	EXIT /B 0
 )
 
-ECHO Usage: train.bat -all OR -split OR -morph OR -postag OR -deppar
+ECHO Usage: train.bat -all OR -ortho OR -split OR -morph OR -postag OR -deppar
 EXIT /B 1
+
+:Ortho
+ECHO Training the Romanian orthography normalizer...
+:: Delete all model files for RoOrthography
+DEL /F /Q data\models\orthography\orthography.json
+DEL /F /Q data\models\orthography\ranker.pt
+DEL /F /Q data\models\orthography\bert\*.json
+DEL /F /Q data\models\orthography\bert\model.safetensors
+
+:: Retrain the BERT-based orthography normalizer
+python -m rodna.processor.orthography
+EXIT /B 0
 
 :Splitter
 ECHO Training the sentence splitter...

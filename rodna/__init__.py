@@ -176,8 +176,7 @@ def download_resources():
         # 2. Download resources to temp folder
         rodna_resource_file = os.path.join(
             tempfile.gettempdir(), f'rodna-resources-{__version__}.zip')
-        google_drive_resource_file_id = '1PHiKHR9QkvGge7HRIFyGNK_Uc0I1xhtd'
-        download_large_gdrive_file(file_id=google_drive_resource_file_id,
+        download_large_gdrive_file(file_id='1PHiKHR9QkvGge7HRIFyGNK_Uc0I1xhtd',
                                    destination=rodna_resource_file)
 
         # 3. Unzip it in the data_folder

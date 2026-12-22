@@ -1,0 +1,82 @@
+[
+  {
+    "id": "O1_1",
+    "expected": "O1",
+    "text": "Când am ajuns la râu, ceața încă plutea deasupra apei. Pe malul stâng, lângă o salcie bătrână, un pescar își strângea undițele.\n\nAm mers în tăcere până la podul de lemn. De acolo am văzut întâi o dâră albă printre stufărișuri și abia apoi capul unei lebede."
+  },
+  {
+    "id": "O1_2",
+    "expected": "O1",
+    "text": "Sunteți siguri că suntem în trenul care trebuie? Pe bilet scrie că ajungem la Brașov mâine dimineață, iar pe tabelă văd că trenul ăsta merge la Constanța.\n\nSunt sigur, a răspuns tata, fără să ridice ochii din ziar. Când a auzit însă că urmează stația Fetești, a împăturit ziarul și a pornit în căutarea controlorului."
+  },
+  {
+    "id": "O1_3",
+    "expected": "O1",
+    "text": "La târgul de carte de la Iași am găsit un atlas al României din 1938. Pe prima pagină, sub titlu, cineva scrisese de mână numele câtorva sate românești de pe malul Dunării.\n\nHărțile sunt atât de mari, încât trebuie să le întind pe podea. Pe una dintre ele, un creion roșu urmărește cursul râului de la izvor până la vărsare."
+  },
+  {
+    "id": "O1_4",
+    "expected": "O1",
+    "text": "În fiecare sâmbătă, bunica îmi dădea câțiva lei și mă trimitea după pâine. La întoarcere, rupeam câte un colț din coaja rumenă, cu gândul că n-o să bage de seamă.\n\nÎntr-o dimineață, am găsit pe masă două pâini întregi și un bilețel. „Amândouă sunt pentru prânz. Colțurile tale sunt în sertar.”"
+  },
+  {
+    "id": "O2_1",
+    "expected": "O2",
+    "text": "Cînd am ajuns la rîu, ceața încă plutea deasupra apei. Pe malul stîng, lîngă o salcie bătrînă, un pescar își strîngea undițele.\n\nAm mers în tăcere pînă la podul de lemn. De acolo am văzut întîi o dîră albă printre stufărișuri și abia apoi capul unei lebede."
+  },
+  {
+    "id": "O2_2",
+    "expected": "O2",
+    "text": "Sînteți siguri că sîntem în trenul care trebuie? Pe bilet scrie că ajungem la Brașov mîine dimineață, iar pe tabelă văd că trenul ăsta merge la Constanța.\n\nSînt sigur, a răspuns tata, fără să ridice ochii din ziar. Cînd a auzit însă că urmează stația Fetești, a împăturit ziarul și a pornit în căutarea controlorului."
+  },
+  {
+    "id": "O2_3",
+    "expected": "O2",
+    "text": "La tîrgul de carte de la Iași am găsit un atlas al României din 1938. Pe prima pagină, sub titlu, cineva scrisese de mînă numele cîtorva sate românești de pe malul Dunării.\n\nHărțile sînt atît de mari, încît trebuie să le întind pe podea. Pe una dintre ele, un creion roșu urmărește cursul rîului de la izvor pînă la vărsare."
+  },
+  {
+    "id": "O2_4",
+    "expected": "O2",
+    "text": "În fiecare sîmbătă, bunica îmi dădea cîțiva lei și mă trimitea după pîine. La întoarcere, rupeam cîte un colț din coaja rumenă, cu gîndul că n-o să bage de seamă.\n\nÎntr-o dimineață, am găsit pe masă două pîini întregi și un bilețel. „Amîndouă sînt pentru prînz. Colțurile tale sînt în sertar.”"
+  },
+  {
+    "id": "O3_1",
+    "expected": "O3",
+    "text": "Cand am ajuns la rau, ceata inca plutea deasupra apei. Pe malul stang, langa o salcie batrana, un pescar isi strangea unditele.\n\nAm mers in tacere pana la podul de lemn. De acolo am vazut intai o dara alba printre stufarisuri si abia apoi capul unei lebede."
+  },
+  {
+    "id": "O3_2",
+    "expected": "O3",
+    "text": "Sunteti siguri ca suntem in trenul care trebuie? Pe bilet scrie ca ajungem la Brasov maine dimineata, iar pe tabela vad ca trenul asta merge la Constanta.\n\nSunt sigur, a raspuns tata, fara sa ridice ochii din ziar. Cand a auzit insa ca urmeaza statia Fetesti, a impaturit ziarul si a pornit in cautarea controlorului."
+  },
+  {
+    "id": "O3_3",
+    "expected": "O3",
+    "text": "La targul de carte de la Iasi am gasit un atlas al Romaniei din 1938. Pe prima pagina, sub titlu, cineva scrisese de mana numele catorva sate romanesti de pe malul Dunarii.\n\nHartile sunt atat de mari, incat trebuie sa le intind pe podea. Pe una dintre ele, un creion rosu urmareste cursul raului de la izvor pana la varsare."
+  },
+  {
+    "id": "O3_4",
+    "expected": "O3",
+    "text": "In fiecare sambata, bunica imi dadea cativa lei si ma trimitea dupa paine. La intoarcere, rupeam cate un colt din coaja rumena, cu gandul ca n-o sa bage de seama.\n\nIntr-o dimineata, am gasit pe masa doua paini intregi si un biletel. „Amandoua sunt pentru pranz. Colturile tale sunt in sertar.”"
+  },
+  {
+    "id": "O4_1",
+    "expected": "O4",
+    "text": "Cind am ajuns la riu, ceata inca plutea deasupra apei. Pe malul sting, linga o salcie batrina, un pescar isi stringea unditele.\n\nAm mers in tacere pina la podul de lemn. De acolo am vazut intii o dira alba printre stufarisuri si abia apoi capul unei lebede."
+  },
+  {
+    "id": "O4_2",
+    "expected": "O4",
+    "text": "Sinteti siguri ca sintem in trenul care trebuie? Pe bilet scrie ca ajungem la Brasov miine dimineata, iar pe tabela vad ca trenul asta merge la Constanta.\n\nSint sigur, a raspuns tata, fara sa ridice ochii din ziar. Cind a auzit insa ca urmeaza statia Fetesti, a impaturit ziarul si a pornit in cautarea controlorului."
+  },
+  {
+    "id": "O4_3",
+    "expected": "O4",
+    "text": "La tirgul de carte de la Iasi am gasit un atlas al Romaniei din 1938. Pe prima pagina, sub titlu, cineva scrisese de mina numele citorva sate romanesti de pe malul Dunarii.\n\nHartile sint atit de mari, incit trebuie sa le intind pe podea. Pe una dintre ele, un creion rosu urmareste cursul riului de la izvor pina la varsare."
+  },
+  {
+    "id": "O4_4",
+    "expected": "O4",
+    "text": "In fiecare simbata, bunica imi dadea citiva lei si ma trimitea dupa piine. La intoarcere, rupeam cite un colt din coaja rumena, cu gindul ca n-o sa bage de seama.\n\nIntr-o dimineata, am gasit pe masa doua piini intregi si un biletel. „Amindoua sint pentru prinz. Colturile tale sint in sertar.”"
+  }
+]

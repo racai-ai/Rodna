@@ -16,7 +16,9 @@ from ..processor.splitter import RoSentenceSplitter
 from ..processor.tokenizer import RoTokenizer
 from .. import download_resources, logger
 
+
 space_rx = re.compile('\\s+')
+
 
 class ConlluProcessor(ABC):
     """Introduces a super class of text processing API,

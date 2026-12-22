@@ -33,3 +33,6 @@ PARSER_DEPRELS_FILE = os.path.join(
 PARSER_MODEL_FOLDER = os.path.join(data_folder, 'models', 'parser')
 PARSER1_BERT_MODEL_FOLDER = os.path.join(PARSER_MODEL_FOLDER, 'bert1')
 PARSER2_BERT_MODEL_FOLDER = os.path.join(PARSER_MODEL_FOLDER, 'bert2')
+ORTHO_MODEL_FOLDER = os.path.join(data_folder, 'models', 'orthography')
+COROLA_FREQ_FILE = os.path.join(
+    data_folder, 'resources', 'corola_word_freq_all.tsv')

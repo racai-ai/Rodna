@@ -35,6 +35,10 @@ data/models/tagger/cls_bert/model.safetensors
 data/models/tagger/crf_bert/model.safetensors
 data/models/tagger/cls_bert/vocab.txt
 data/models/tagger/crf_bert/vocab.txt
+data/models/orthography/orthography.json
+data/models/orthography/ranker.pt
+data/models/orthography/bert/*.json
+data/models/orthography/bert/model.safetensors
 rodna-models.tar.gz
 *.conllu.old
 *.conllu
