@@ -10,6 +10,11 @@ Latest version of the Romanian RRT UD corpus available at [UD_Romanian-RRT](http
 
 Latest training data is pushed to this repository, but if you want to generate fresh training data, run `python3 rrt_generate.py`. Make sure you read the comments preceding the function `def generate_ssplit_rrt_training(in_file: str, out_file: str):` from `rrt_generate.py` first. Folder `UD_Romanian-RRT` **must** be available at `../UD/UD_Romanian-RRT` relative to the folder containing this file.
 
+### Orthography normalizer
+Romanian texts are required to be written with "â" and "sunt", "suntem", "sunteți" (the standard, Romanian Academy-sanctioned orthograpy). But people still write with "î" and "sînt", "sîntem", "sînteți", with or without diacritics. This module will normalize any orthography to standard, perform Rodna actions on the normalized text, and then add annotations to the original form of the text, adding a "NormalizedForm=" attribute to the list of additional annotations.
+
+The process is 98% accurate on the dev set of the RRT corpus, trained on the train set of the RRT corpus. The accuracy is computed only on ambiguous tokens, e.g. "sa" may be the diacritic-less form of "să" (conjunctive marker) or "sa" (for text with/without diacritics, meaning "his/hers").
+
 ### Sentence splitter
 A Bi-LSTM over a frozen BERT embedding neural network that does sentence splitting (classifies each token as 'end of sentence' or 'not end of sentence').
 
