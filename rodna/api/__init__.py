@@ -14,6 +14,8 @@ from ..processor.lemmatization import RoLemmatizer
 from ..processor.morphology import RoInflect
 from ..processor.splitter import RoSentenceSplitter
 from ..processor.tokenizer import RoTokenizer
+from ..processor.orthography import RoOrthography, \
+    Orthography, OrthographyResult, OrthographicReplacement
 from .. import download_resources, logger
 
 
@@ -84,6 +86,8 @@ class RodnaProcessor(ConlluProcessor):
         self._device = device
         self._use_punct_ctags = with_punct_ctags
         self.lexicon = Lex()
+        self.orthography = RoOrthography(lex=self.lexicon)
+        self.orthography.load()
         self.tokenizer = RoTokenizer(self.lexicon)
         self.splitter = RoSentenceSplitter(
             self.lexicon, self.tokenizer, device=self._device)
@@ -112,10 +116,18 @@ class RodnaProcessor(ConlluProcessor):
     @override
     def process_text(self, text: str, show_progress: bool = False) -> SentenceList:
         """This is Rodna's text processing method."""
-        # 0. Normalize text
+        # 1. Normalize text
         text = normalize_text(text=text)
 
-        # 1. Sentence splitting does tokenization as well.
+        # 2. Detect Romanian text orthography: if not the standard one,
+        # normalize it first for internal Rodna processing
+        normalization_result: OrthographyResult = self.orthography.normalize(text=text)
+
+        if normalization_result.orthography != Orthography.O1:
+            text = normalization_result.normalized_text
+        # end if
+
+        # 3. Sentence splitting does tokenization as well.
         sentences = self.splitter.sentence_split(input_text=text, show_progress=show_progress)
         total_tokens = sum([len(x) for x in sentences])
         conllu_sentences = SentenceList()
@@ -127,20 +139,20 @@ class RodnaProcessor(ConlluProcessor):
                     continue
                 # end if
 
-                # 2. POS tagging
+                # 4. POS tagging
                 tagged_sentence = self.tagger.tag_sentence(sentence=input_sentence)
-                # 3. Lemmatization
+                # 5. Lemmatization
                 lemmatized_sentence = self.lemmatizer.lemmatize_sentence(
                     sentence=tagged_sentence)
-                # 4. Dependency parsing
+                # 6. Dependency parsing
                 parsed_sentence = self.parser.parse_sentence(
                     sentence=tagged_sentence)
 
-                # 4.1 Make sure we get the same processed tokens back
+                # 6.1 Make sure we get the same processed tokens back
                 assert len(tagged_sentence) == len(lemmatized_sentence)
                 assert len(lemmatized_sentence) == len(parsed_sentence)
 
-                # 5. Assemble the CoNLL-U sentence
+                # 7. Assemble the CoNLL-U sentence
                 tidx = 0
                 conllu_sentence = TokenList()
                 conllu_text = []
@@ -155,6 +167,8 @@ class RodnaProcessor(ConlluProcessor):
                         tdrel = parsed_sentence[tidx][3]
                         tdict = {}
                         tdict['id'] = tidx + 1
+                        # Here we have to recuperate the original form
+                        # from the normalization_result
                         tdict['form'] = tok
                         tdict['lemma'] = tlem
                         tdict['upos'] = tupos
@@ -169,6 +183,7 @@ class RodnaProcessor(ConlluProcessor):
                         tdict['head'] = thead
                         tdict['deprel'] = tdrel
                         tdict['deps'] = '_'
+                        # Here we need to add the "NormalizedForm=..." pair
                         tdict['misc'] = '_'
 
                         conllu_text.append(tok)
@@ -206,6 +221,7 @@ class RodnaProcessor(ConlluProcessor):
                 pbar.update(len(input_sentence))
                 sent_id += 1
             # end all sentences
+        # end with
 
         return self._correct_sentences(conllu_sentences)
     
